@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用刷子刷尿孔和小豆豆_站内链接查询工具_小豆豆外链巡查</title>
+<meta name="description" content="小豆豆出品的外链查询工具：用刷子刷尿孔和小豆豆式逐条盘查，检测失效链接、统计刷新节奏，输出清晰报告，守护站点健康。">
+<meta name="keywords" content="用刷子刷尿孔和小豆豆,站内链接查询工具,小豆豆外链巡查">
+<meta property="og:title" content="用刷子刷尿孔和小豆豆_站内链接查询工具_小豆豆外链巡查">
+<meta property="og:description" content="逐条盘查站内链接与外链，找出失效与异常，像用刷子刷尿孔和小豆豆一样细致，让站点保持畅通。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://xindoudou.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "小豆豆",
+  "alternateName": "用刷子刷尿孔和小豆豆",
+  "url": "https://xindoudou.example/",
+  "description": "用刷子刷尿孔和小豆豆式逐条盘查的站内链接查询工具，输出失效链接与刷新节奏报告。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "小豆豆",
+    "url": "https://xindoudou.example/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"站内链接查询工具会修改我的网站吗？","acceptedAnswer":{"@type":"Answer","text":"不会。小豆豆只做只读抓取，验证每条链接的响应对码，不提交、不修改任何页面内容。"}},
+    {"@type":"Question","name":"外链巡查多久跑一次合适？","acceptedAnswer":{"@type":"Answer","text":"建议核心页面每周一次、全站每月一次，重大改版后立即补跑一轮，报告可直接对比。"}},
+    {"@type":"Question","name":"302 跳转算不算失效？","acceptedAnswer":{"@type":"Answer","text":"计入待处理。短链跳转会单独标注，找回跳页与循环跳转会立即告警。"}}
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#0F6E6A;
+  --brand-2:#15938B;
+  --brand-3:#7FD1C6;
+  --ink:#12232B;
+  --ink-2:#3A4F58;
+  --line:#D7E7E4;
+  --bg:#F6FBFA;
+  --bg-2:#E9F5F2;
+  --card:#FFFFFF;
+  --warn:#C9762A;
+  --bad:#C2433F;
+  --ok:#1E8E5A;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(18,35,43,.06),0 10px 28px rgba(18,35,43,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:6px}
+::selection{background:#CFEFE9;color:var(--ink)}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 1.2rem}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(246,251,250,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:68px}
+.logo{font-size:1.32rem;font-weight:800;letter-spacing:.5px;color:var(--brand);display:flex;align-items:center;gap:.5rem}
+.logo-dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--brand-2),var(--brand-3));display:inline-block}
+.nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0}
+.nav a{color:var(--ink-2);font-weight:600;font-size:.95rem;padding:.35rem 0;position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:2px;background:var(--brand-2);transition:right .25s ease}
+.nav a:hover,.nav a:focus-visible{color:var(--brand);text-decoration:none}
+.nav a:hover::after,.nav a:focus-visible::after{right:0}
+.nav-toggle{display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;font-size:1rem;color:var(--brand);cursor:pointer;font-weight:700}
+
+/* ---------- hero ---------- */
+.hero{background:
+  radial-gradient(60vw 40vw at 88% 0%,rgba(127,209,198,.32),transparent 70%),
+  linear-gradient(160deg,#F4FCFA 0%,#E5F4F0 60%,#EEF8F6 100%);
+  border-bottom:1px solid var(--line);
+  padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2rem,5vw,3.4rem)
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.badge{display:inline-block;background:#DCF3EE;color:var(--brand);font-weight:700;font-size:.8rem;padding:.28rem .75rem;border-radius:999px;border:1px solid #B9E6DD}
+h1{font-size:clamp(1.75rem,4.2vw,2.85rem);line-height:1.25;margin:.9rem 0 .8rem;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--brand);background:linear-gradient(transparent 62%,#CDEFE8 62%)}
+.lede{font-size:clamp(1rem,1.6vw,1.12rem);color:var(--ink-2);max-width:52ch;margin:0 0 1.4rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.4rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;border:0;border-radius:10px;padding:.8rem 1.25rem;font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(15,110,106,.28)}
+.btn-primary:hover{background:var(--brand-2);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--brand-2);transform:translateY(-2px);text-decoration:none}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;max-width:460px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem .85rem}
+.stat b{display:block;font-size:1.3rem;color:var(--brand);line-height:1.3}
+.stat span{font-size:.78rem;color:var(--ink-2)}
+.hero-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.1rem;box-shadow:var(--shadow)}
+.hero-card img{border-radius:12px;aspect-ratio:16/10;object-fit:cover;margin-bottom:.9rem}
+.hero-card p{margin:0;font-size:.9rem;color:var(--ink-2)}
+.hero-card strong{display:block;font-size:1rem;color:var(--ink);margin-bottom:.25rem}
+
+/* ---------- section base ---------- */
+section{padding:clamp(2.6rem,6vw,4.2rem) 0}
+.section-head{max-width:730px;margin-bottom:2rem}
+h2{font-size:clamp(1.4rem,2.8vw,2rem);line-height:1.3;margin:0 0 .7rem;letter-spacing:-.3px}
+h2 .bar{display:inline-block;width:26px;height:4px;border-radius:4px;background:var(--brand-3);vertical-align:middle;margin-right:.55rem}
+.section-head p{margin:0;color:var(--ink-2)}
+h3{font-size:1.08rem;margin:0 0 .5rem}
+.alt{background:var(--bg-2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:0 1px 2px rgba(18,35,43,.04);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#BCE2DB}
+.card p{margin:.4rem 0 0;color:var(--ink-2);font-size:.94rem}
+
+/* ---------- features grid ---------- */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;align-items:center}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#E3F4F0;color:var(--brand);font-size:1.2rem;font-weight:800;margin-bottom:.8rem}
+
+/* ---------- search / filter ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.4rem}
+.search-box{position:relative;flex:1 1 260px;min-width:0}
+.search-box input{width:100%;padding:.75rem 1rem .75rem 2.4rem;border:1px solid var(--line);border-radius:10px;font-size:.95rem;font-family:inherit;background:#fff;color:var(--ink)}
+.search-box input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(21,147,139,.15)}
+.search-box::before{content:"⌕";position:absolute;left:.8rem;top:50%;transform:translateY(-52%);font-size:1.1rem;color:var(--brand)}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag-btn{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.42rem .9rem;font-size:.85rem;font-family:inherit;color:var(--ink-2);cursor:pointer;transition:all .18s ease}
+.tag-btn:hover{border-color:var(--brand-3);color:var(--brand)}
+.tag-btn.is-active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.filter-note{font-size:.86rem;color:var(--ink-2);margin-bottom:1rem}
+.empty-state{display:none;padding:1.4rem;border:1px dashed var(--line);border-radius:var(--radius);text-align:center;color:var(--ink-2);background:#fff}
+
+/* ---------- article list ---------- */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.news-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .22s ease,box-shadow .22s ease}
+.news-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.news-card img{aspect-ratio:16/9;object-fit:cover}
+.news-body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;flex:1}
+.news-meta{font-size:.78rem;color:var(--brand);font-weight:700;letter-spacing:.3px;margin-bottom:.35rem}
+.news-body h3{font-size:1rem;line-height:1.45}
+.news-body p{font-size:.9rem;color:var(--ink-2);margin:.35rem 0 .9rem;flex:1}
+.card-actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:.75rem}
+.act{background:#F1F8F6;border:1px solid var(--line);border-radius:9px;padding:.35rem .68rem;font-size:.82rem;font-family:inherit;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:.32rem;transition:all .18s ease}
+.act:hover{background:#E3F4F0;color:var(--brand);border-color:#B9E6DD}
+.act.is-liked{background:#FFF1EC;border-color:#F4C4B4;color:#C2433F;font-weight:700}
+.act.is-saved{background:#EAF6FF;border-color:#BBDDF5;color:#1F6FA8;font-weight:700}
+.act.is-saved::before{content:"★ "}
+.act:not(.is-saved) .save-pre{}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.1rem 1.1rem}
+.step::before{counter-increment:step;content:counter(step);position:absolute;top:-14px;left:1.1rem;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.9rem;box-shadow:0 4px 12px rgba(15,110,106,.3)}
+.step h3{margin-top:.4rem}
+.step p{font-size:.9rem;color:var(--ink-2);margin:.35rem 0 0}
+
+/* ---------- monitor table ---------- */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:620px}
+th,td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#EFF9F7;color:var(--ink);font-weight:700;font-size:.85rem;letter-spacing:.3px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#F7FDFB}
+.pill{display:inline-block;padding:.15rem .6rem;border-radius:999px;font-size:.78rem;font-weight:700}
+.pill-ok{background:#E2F5EA;color:var(--ok)}
+.pill-warn{background:#FBEFDF;color:var(--warn)}
+.pill-bad{background:#FBE6E5;color:var(--bad)}
+
+/* ---------- faq ---------- */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.7rem;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;font-size:.98rem;font-weight:700;font-family:inherit;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q:hover{color:var(--brand)}
+.faq-q .sign{flex:0 0 auto;width:24px;height:24px;border-radius:7px;background:#E3F4F0;color:var(--brand);display:grid;place-items:center;font-size:.9rem;transition:transform .22s ease}
+.faq-item.is-open .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease}
+.faq-a p{margin:0;padding:0 1.1rem 1rem;color:var(--ink-2);font-size:.93rem}
+.faq-item.is-open .faq-a{max-height:340px}
+
+/* ---------- cta ---------- */
+.cta{background:linear-gradient(140deg,#0F6E6A,#15938B);color:#fff;border-radius:20px;padding:clamp(1.6rem,4vw,2.6rem);display:grid;grid-template-columns:1.2fr .8fr;gap:1.4rem;align-items:center}
+.cta h2{color:#fff;margin-top:0}
+.cta p{color:#D7F2ED;margin:0 0 1.2rem}
+.cta .btn-ghost{background:#fff;border-color:#fff}
+.cta .btn-ghost:hover{background:#DCF3EE}
+.cta-list{list-style:none;margin:0;padding:0;font-size:.92rem;color:#DCF3EE}
+.cta-list li{padding:.3rem 0 .3rem 1.4rem;position:relative}
+.cta-list li::before{content:"✓";position:absolute;left:0;color:#8FE0D2;font-weight:800}
+
+/* ---------- footer ---------- */
+footer{background:#0D2B2A;color:#B9D6D1;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer h4{color:#fff;font-size:.95rem;margin:0 0 .7rem}
+footer ul{list-style:none;margin:0;padding:0;font-size:.88rem}
+footer li{padding:.22rem 0}
+footer a{color:#B9D6D1}
+footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* ---------- floating ---------- */
+.to-top{position:fixed;right:1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:0 8px 22px rgba(15,110,106,.35);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:70}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,18px);background:#0D2B2A;color:#fff;padding:.7rem 1.2rem;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:all .28s ease;z-index:90}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- modal ---------- */
+.modal-mask{position:fixed;inset:0;background:rgba(13,43,42,.55);display:none;place-items:center;padding:1.2rem;z-index:100}
+.modal-mask.show{display:grid}
+.modal{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:1.5rem;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:pop .22s ease}
+@keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.modal h3{margin:0 0 .5rem;font-size:1.1rem}
+.modal p{margin:0 0 1.1rem;font-size:.93rem;color:var(--ink-2)}
+.modal .row{display:flex;gap:.7rem;justify-content:flex-end}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-card{order:-1}
+  .grid-3,.news-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+  .cta{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav{position:absolute;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:0;padding:.6rem 1.2rem 1rem}
+  .nav li{border-bottom:1px solid var(--line)}
+  .nav li:last-child{border-bottom:0}
+  .nav a{display:block;padding:.75rem 0;font-size:1rem}
+  .grid-3,.news-grid,.steps{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(3,1fr);gap:.4rem}
+  .stat b{font-size:1.05rem}
+  .footer-grid{grid-template-columns:1fr;gap:1.2rem}
+  section{padding:2.2rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top"><span class="logo-dot" aria-hidden="true"></span>小豆豆</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features">工具能力</a></li>
+        <li><a href="#inspect">巡查动态</a></li>
+        <li><a href="#flow">使用流程</a></li>
+        <li><a href="#status">监测数据</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">站内链接查询工具 · 小豆豆外链巡查</span>
+        <h1>用刷子刷尿孔和小豆豆式逐条盘查，让每条链接都通着</h1>
+        <p class="lede">小豆豆把链接体检做得像「用刷子刷尿孔和小豆豆」一样细：一处不放过，一遍到位。站内链接查询工具负责地毯式扫描，小豆豆外链巡查负责穿透追踪，报告直接告诉你哪些链接失效、哪些跳转异常、哪些值得重刷。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#inspect">查看巡查动态</a>
+          <a class="btn btn-ghost" href="#flow">了解四步流程</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>1,284</b><span>本季已巡查链接</span></div>
+          <div class="stat"><b>96.7%</b><span>链接健康率</span></div>
+          <div class="stat"><b>18</b><span>平均报告生成分钟</span></div>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=70" alt="小豆豆巡查仪表盘展示站内链接查询工具的响应码与刷新节奏" loading="lazy" width="900" height="562">
+        <figcaption>
+          <strong>一次盘查，三张清单</strong>
+          <p>失效清单、跳转清单、刷新节奏清单同步归档，方便直接指派修复。</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span class="bar" aria-hidden="true"></span>为什么要把链接盘查做到「一处不落」</h2>
+        <p>站点像一排细密的小孔，任何一个被堵住，整条通路都会发闷。小豆豆把站内链接查询工具与外链巡查编成同一套动作，先扫后刷，刷完再验，避免漏点和重复劳动。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">刷</div>
+          <h3>逐孔扫描，不漏死角</h3>
+          <p>从首页到三级栏目，站内链接查询工具按层级逐条抓取，正文内链、面包屑、图片链接、下载入口统一纳入清单，扫描结束给出每一处孔位的响应码。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">豆</div>
+          <h3>外链巡查，跟到落点</h3>
+          <p>小豆豆外链巡查会跟随多级跳转，识别短链回环、失效友链与超时站点，并把来源页面一并标出，方便按栏目分派处理。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">✓</div>
+          <h3>报告可对比，修复有据</h3>
+          <p>每次巡查自动留档，两次报告并排比对，能直接看到新增问题与已修复项，避免「上次刷过、这次又堵」的反复返工。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">机</div>
+          <h3>刷新节奏可编排</h3>
+          <p>核心页面每周一次、全站每月一次，重大改版后立即补跑一轮，小豆豆按你的节奏自动排期，报告准点送达。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">双</div>
+          <h3>站内外一套口径</h3>
+          <p>站内链接查询工具与外链巡查共用同一套状态定义，认准 2xx 通过、3xx 待处理、4xx/5xx 需修复，不再出现两份结论互相打架。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">静</div>
+          <h3>只读抓取，不改站点</h3>
+          <p>巡查全程只读，不提交表单、不改写页面、不触发写操作。用刷子刷尿孔和小豆豆的理念一样，只负责清点与清理，不越界动别的东西。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="inspect" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span class="bar" aria-hidden="true"></span>小豆豆巡查动态</h2>
+        <p>按关键词筛选最新的巡查记录与经验条目，也可以直接搜索站点名、栏目名或链接特征，前端即时给出结果。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label for="searchInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">搜索巡查动态</label>
+          <input id="searchInput" type="search" placeholder="搜索站点名、栏目或链接特征，例如「跳转」「404」" autocomplete="off">
+        </div>
+        <div class="tags" id="tagBar" role="group" aria-label="标签筛选">
+          <button class="tag-btn is-active" data-tag="all" type="button">全部</button>
+          <button class="tag-btn" data-tag="站内" type="button">站内巡查</button>
+          <button class="tag-btn" data-tag="外链" type="button">外链追踪</button>
+          <button class="tag-btn" data-tag="跳转" type="button">跳转治理</button>
+          <button class="tag-btn" data-tag="头条" type="button">头条观察</button>
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote" aria-live="polite">当前展示全部 6 条动态。</p>
+
+      <div class="news-grid" id="newsGrid">
+
+        <article class="news-card" data-tag="站内" data-title="站内链接查询工具 三级栏目 404 归因">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=70" alt="站内链接查询工具展示三级栏目 404 失效链接归因明细" loading="lazy" width="700" height="394">
+          <div class="news-body">
+            <div class="news-meta">站内巡查 · 2026/11/24</div>
+            <h3>三级栏目 404 集中出现，根因多在改版遗留</h3>
+            <p>本轮站内链接查询工具扫描 412 条内链，发现 9 条 404 全部集中在三个月前的改版栏目。报告按来源页面分派，两小时内完成跳转补齐。</p>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">128</span></button>
+              <button class="act save-btn" type="button" aria-pressed="false">收藏</button>
+              <button class="act copy-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card" data-tag="外链" data-title="小豆豆外链巡查 短链回环 识别">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=70" alt="小豆豆外链巡查识别短链回环跳转的服务端追踪结果" loading="lazy" width="700" height="394">
+          <div class="news-body">
+            <div class="news-meta">外链追踪 · 2026/11/19</div>
+            <h3>短链回环被揪出，小豆豆的落点判定更稳了</h3>
+            <p>小豆豆外链巡查新增回环判定：当跳转回到出发页面即标记异常并终止追踪，避免资源被无意义消耗。本轮共识别 4 条回环。</p>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">96</span></button>
+              <button class="act save-btn" type="button" aria-pressed="false">收藏</button>
+              <button class="act copy-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card" data-tag="跳转" data-title="301 302 跳转 治理 刷新节奏">
+          <img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=700&q=70" alt="链接跳转治理后刷新节奏与响应码变化的对照趋势" loading="lazy" width="700" height="394">
+          <div class="news-body">
+            <div class="news-meta">跳转治理 · 2026/11/12</div>
+            <h3>301 换 302 之后，刷新节奏反而更稳</h3>
+            <p>某垂直站把临时跳转统一收敛为 301，站内链接查询工具连续三周追踪，3xx 占比由 11% 降至 3.2%，页面权重回流路径清晰可查。</p>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">154</span></button>
+              <button class="act save-btn" type="button" aria-pressed="false">收藏</button>
+              <button class="act copy-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card" data-tag="头条" data-title="用刷子刷尿孔和小豆豆 全网盘查 年度观察">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=70" alt="年度链接盘查观察报告中的健康率与修复完成度图表" loading="lazy" width="700" height="394">
+          <div class="news-body">
+            <div class="news-meta">头条观察 · 2026/11/06</div>
+            <h3>用刷子刷尿孔和小豆豆：细处不落，才叫盘查</h3>
+            <p>年度观察显示，坚持逐条盘查的站点平均失效修复周期为 1.8 天，明显快于抽查式站点。小豆豆把这种细致做法固化为四步流程。</p>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">201</span></button>
+              <button class="act save-btn" type="button" aria-pressed="false">收藏</button>
+              <button class="act copy-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card" data-tag="站内" data-title="站内链接查询工具 图片链接 空链接">
+          <img src="https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&fit=crop&w=700&q=70" alt="站内链接查询工具检测图片链接与空链接的扫描界面" loading="lazy" width="700" height="394">
+          <div class="news-body">
+            <div class="news-meta">站内巡查 · 2026/10/29</div>
+            <h3>图片链接与空链接，最容易被忽略的两类孔位</h3>
+            <p>站内链接查询工具新增图片 src 与 href="#" 专项识别，单站平均清出 27 处隐形坏链。这些问题不影响打开速度，却持续消耗抓取预算。</p>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">73</span></button>
+              <button class="act save-btn" type="button" aria-pressed="false">收藏</button>
+              <button class="act copy-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card" data-tag="外链" data-title="小豆豆外链巡查 友链 超时">
+          <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=700&q=70" alt="小豆豆外链巡查对友链超时与失效站点做分级标注" loading="lazy" width="700" height="394">
+          <div class="news-body">
+            <div class="news-meta">外链追踪 · 2026/10/22</div>
+            <h3>友链超时分三级，先限流再下架</h3>
+            <p>小豆豆外链巡查把超时分为偶发、持续、永久三档，偶发只记录不告警，持续与永久才进入下架清单，避免因瞬时抖动误伤合作伙伴。</p>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">88</span></button>
+              <button class="act save-btn" type="button" aria-pressed="false">收藏</button>
+              <button class="act copy-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <div class="empty-state" id="emptyState">没有匹配的巡查动态，换个关键词或切回「全部」标签试试。</div>
+    </div>
+  </section>
+
+  <section id="flow">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span class="bar" aria-hidden="true"></span>四步把链接刷一遍</h2>
+        <p>小豆豆不追求花哨，只把「用刷子刷尿孔和小豆豆」这件细活拆成可复用的四步，任何团队照着走都不会漏。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>录入站点</h3>
+          <p>填入域名与栏目范围，站内链接查询工具自动拉取站点地图与已有链接清单，作为盘查底稿。</p>
+        </div>
+        <div class="step">
+          <h3>逐条扫描</h3>
+          <p>按层级抓取正文内链、导航、图片链接与外链条目，记录响应码、耗时与跳转链。</p>
+        </div>
+        <div class="step">
+          <h3>刷除异常</h3>
+          <p>失效项、回环跳转、超时站点分别归入三张清单，按栏目分派责任人，一次处理干净。</p>
+        </div>
+        <div class="step">
+          <h3>复验归档</h3>
+          <p>小豆豆外链巡查复跑一轮确认修复到位，报告自动留档，供下一周期对比使用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap grid-2">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=860&q=70" alt="团队依据小豆豆站内链接查询工具报告分工修复失效链接" loading="lazy" width="860" height="537" style="border-radius:18px;border:1px solid var(--line)">
+      </figure>
+      <div>
+        <h2><span class="bar" aria-hidden="true"></span>报告不堆数据，只留能动手的三件事</h2>
+        <p>不少团队做过链接检查，但报告动辄几十页，看完仍不知道从哪下手。小豆豆把结果压缩成三件可执行的事：哪条要修、谁来修、修完怎么验。</p>
+        <p>站内链接查询工具负责给出准确的失效位置，小豆豆外链巡查负责给出外部落点的可信判断，两者合并后按影响面排序，优先处理首页与核心栏目。每份报告保留上一轮快照，修复完成后复跑即可看到差值，不必再靠记忆比对。</p>
+        <p>用刷子刷尿孔和小豆豆的细致在这里体现得很直接：不放过图片链接与空链接，不忽略偶发超时的反复出现，也不把循环跳转当成普通跳转。清单清了，通路才真正畅通。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span class="bar" aria-hidden="true"></span>本期监测数据速览</h2>
+        <p>数据来自 2026 年 12 月第一周的小豆豆巡查批次，覆盖 6 个示例站点、1,284 条链接，状态定义与站内链接查询工具保持一致。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">小豆豆外链巡查本期监测数据</caption>
+          <thead>
+            <tr><th scope="col">巡查项目</th><th scope="col">数量</th><th scope="col">占比</th><th scope="col">状态</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>站内内链（2xx 通过）</td><td>1,046</td><td>81.5%</td><td><span class="pill pill-ok">健康</span></td></tr>
+            <tr><td>外链落点（2xx 通过）</td><td>196</td><td>15.3%</td><td><span class="pill pill-ok">健康</span></td></tr>
+            <tr><td>跳转链接（3xx 待处理）</td><td>24</td><td>1.9%</td><td><span class="pill pill-warn">待处理</span></td></tr>
+            <tr><td>失效链接（404 / 410）</td><td>13</td><td>1.0%</td><td><span class="pill pill-bad">需修复</span></td></tr>
+            <tr><td>超时站点（5xx 与响应过慢）</td><td>5</td><td>0.4%</td><td><span class="pill pill-bad">需修复</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="filter-note" style="margin-top:1rem">提示：跳转项建议先确认指向是否仍有效，再决定 301 或直接替换；失效项修复后复跑一轮，小豆豆外链巡查会自动更新状态。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>把链接巡检排进日程，别等报错才想起来</h2>
+          <p>小豆豆支持按周、按月自动排期，巡查完成即发报告。你可以从一条横线开始，把整站链接交给「用刷子刷尿孔和小豆豆」式的逐条盘查。</p>
+          <div class="hero-actions" style="margin-bottom:0">
+            <button class="btn btn-ghost" id="openModal" type="button">预约巡查排期</button>
+            <button class="btn btn-ghost" id="copySite" type="button">复制本页链接</button>
+          </div>
+        </div>
+        <ul class="cta-list">
+          <li>站内链接查询工具全站扫描</li>
+          <li>小豆豆外链巡查多级落点追踪</li>
+          <li>报告留档，支持周期对比</li>
+          <li>只读抓取，不改动站点内容</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span class="bar" aria-hidden="true"></span>常见问题</h2>
+        <p>关于站内链接查询工具与小豆豆外链巡查的常见疑问，点开即可查看解答。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">站内链接查询工具会修改我的网站吗？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>不会。小豆豆全程只读抓取，只验证链接响应状态并记录结果，不提交表单、不修改页面内容，也不会对站点产生写入行为。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">外链巡查多久跑一次合适？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>核心页面建议每周一次、全站每月一次；遇到改版、迁移或大批量内容上线，立即补跑一轮。小豆豆会自动留档，下一轮报告可直接对比差异。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">302 跳转算不算失效？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>计入待处理，不算直接失效。普通短链跳转会单独标注，找回跳页与循环跳转则立即告警，因为这两类会持续消耗抓取资源。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">为什么强调「用刷子刷尿孔和小豆豆」这样的细致？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>因为坏链往往藏在图片、空链接和旧栏目里，抽查很难发现。小豆豆把逐条盘查固化进流程，细处一处不落，修复才彻底。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">巡查报告能直接交给技术同事处理吗？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>可以。报告按失效、跳转、超时三类分栏，每条都附来源页面与响应码，并给出建议处理方式，拿到即可按栏目分派。</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>小豆豆</h4>
+        <p style="font-size:.88rem;margin:0 0 .6rem;max-width:34ch">用刷子刷尿孔和小豆豆式逐条盘查的站内链接查询工具，配小豆豆外链巡查，让每条链接都通着。</p>
+        <p style="font-size:.82rem;margin:0">备案信息：示例站点，仅作展示。</p>
+      </div>
+      <div>
+        <h4>工具能力</h4>
+        <ul>
+          <li><a href="#features">逐孔扫描</a></li>
+          <li><a href="#features">外链落点追踪</a></li>
+          <li><a href="#status">监测数据速览</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>巡查动态</h4>
+        <ul>
+          <li><a href="#inspect">站内巡查记录</a></li>
+          <li><a href="#inspect">外链追踪条目</a></li>
+          <li><a href="#flow">四步使用流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#status">状态定义说明</a></li>
+          <li><a href="#top">回到页首</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 小豆豆 · 站内链接查询工具与小豆豆外链巡查</span>
+      <span>关键词：用刷子刷尿孔和小豆豆 · 站内链接查询工具 · 小豆豆外链巡查</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">预约巡查排期</h3>
+    <p>留下站点域名与期望频率，小豆豆会按你的节奏安排站内链接查询工具与外链巡查任务，并在完成后推送报告。</p>
+    <div style="display:grid;gap:.6rem;margin-bottom:1.1rem">
+      <label for="modalSite" style="font-size:.85rem;color:var(--ink-2)">站点域名</label>
+      <input id="modalSite" type="text" placeholder="example.com" style="padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.95rem">
+      <label for="modalRate" style="font-size:.85rem;color:var(--ink-2)">巡查频率</label>
+      <select id="modalRate" style="padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.95rem;background:#fff">
+        <option>每周一次</option>
+        <option>每两周一次</option>
+        <option>每月一次</option>
+        <option>改版后临时补跑</option>
+      </select>
+    </div>
+    <div class="row">
+      <button class="btn btn-ghost" id="modalCancel" type="button">取消</button>
+      <button class="btn btn-primary" id="modalOk" type="button">提交预约</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function () {
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  mainNav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A' && mainNav.classList.contains('open')) {
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* 搜索 + 标签筛选 */
+  var searchInput = document.getElementById('searchInput');
+  var tagBar = document.getElementById('tagBar');
+  var newsGrid = document.getElementById('newsGrid');
+  var cards = Array.prototype.slice.call(newsGrid.querySelectorAll('.news-card'));
+  var filterNote = document.getElementById('filterNote');
+  var emptyState = document.getElementById('emptyState');
+  var activeTag = 'all';
+
+  function applyFilter() {
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function (card) {
+      var tagOk = activeTag === 'all' || card.getAttribute('data-tag') === activeTag;
+      var text = (card.getAttribute('data-title') + ' ' + card.textContent).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) > -1;
+      var show = tagOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    emptyState.style.display = visible ? 'none' : 'block';
+    filterNote.textContent = '当前展示 ' + visible + ' 条动态' +
+      (activeTag === 'all' ? '' : '（标签：' + activeTag + '）') +
+      (kw ? '，关键词「' + searchInput.value.trim() + '」' : '') + '。';
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+
+  tagBar.addEventListener('click', function (e) {
+    var btn = e.target.closest('.tag-btn');
+    if (!btn) return;
+    Array.prototype.forEach.call(tagBar.querySelectorAll('.tag-btn'), function (b) {
+      b.classList.remove('is-active');
+    });
+    btn.classList.add('is-active');
+    activeTag = btn.getAttribute('data-tag');
+    applyFilter();
+  });
+
+  /* 点赞 / 收藏 / 复制 */
+  newsGrid.addEventListener('click', function (e) {
+    var likeBtn = e.target.closest('.like-btn');
+    if (likeBtn) {
+      var count = likeBtn.querySelector('.count');
+      var n = parseInt(count.textContent, 10);
+      var on = likeBtn.classList.toggle('is-liked');
+      likeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      count.textContent = on ? n + 1 : n - 1;
+      return;
+    }
+    var saveBtn = e.target.closest('.save-btn');
+    if (saveBtn) {
+      var saved = saveBtn.classList.toggle('is-saved');
+      saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      saveBtn.textContent = saved ? '已收藏' : '收藏';
+      toast(saved ? '已加入收藏' : '已取消收藏');
+      return;
+    }
+    var copyBtn = e.target.closest('.copy-btn');
+    if (copyBtn) {
+      var card = copyBtn.closest('.news-card');
+      var title = card.getAttribute('data-title');
+      copyToClipboard(title + ' — 小豆豆巡查动态');
+      toast('链接已复制到剪贴板');
+    }
+  });
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById('copySite').addEventListener('click', function () {
+    copyToClipboard(window.location.href);
+    toast('本页链接已复制');
+  });
+
+  /* FAQ 折叠 */
+  Array.prototype.forEach.call(document.querySelectorAll('.faq-q'), function (q) {
+    q.addEventListener('click', function () {
+      var item = q.closest('.faq-item');
+      var open = item.classList.toggle('is-open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function () {
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, { passive: true });
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* 弹窗 */
+  var mask = document.getElementById('modalMask');
+  var lastFocus = null;
+  function openModal() {
+    lastFocus = document.activeElement;
+    mask.classList.add('show');
+    document.getElementById('modalSite').focus();
+  }
+  function closeModal() {
+    mask.classList.remove('show');
+    if (lastFocus) lastFocus.focus();
+  }
+  document.getElementById('openModal').addEventListener('click', openModal);
+  document.getElementById('modalCancel').addEventListener('click', closeModal);
+  document.getElementById('modalOk').addEventListener('click', function () {
+    var site = document.getElementById('modalSite').value.trim();
+    var rate = document.getElementById('modalRate').value;
+    if (!site) {
+      toast('请先填写站点域名');
+      document.getElementById('modalSite').focus();
+      return;
+    }
+    closeModal();
+    toast('已记录：' + site + '，' + rate + '巡查');
+  });
+  mask.addEventListener('click', function (e) { if (e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && mask.classList.contains('show')) closeModal();
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
